@@ -178,10 +178,14 @@ def rank_snapshot(data):
     scored.sort(key=lambda t: (-t[0], t[1]))
     # Shortlist size by week kind, read off platform drift. Practice weeks:
     # no-breakout established ratio <= 0.87, quiet >= 0.92, viral >= 1.20.
+    # In a quiet/normal week, take a sixth pick when the expected breakout
+    # count is high (practice p06: 0.39 at k=5, 0.49 at k=6).
     if len(games) >= 50 and sf[0] < 0.89:
         k = 0
     elif sf[0] > 1.15:
         k = 10
+    elif sum(p for p, _ in scored) >= 4.5:
+        k = 6
     else:
         k = 5
     return [gid for _, gid in scored[:k]]
